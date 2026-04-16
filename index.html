@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple E-Commerce</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4f4f4; }
+    header { background:#333; color:#fff; padding:15px; text-align:center; }
+    .container { display:flex; flex-wrap:wrap; justify-content:center; margin:20px; }
+    .product { background:#fff; border:1px solid #ddd; border-radius:5px; margin:10px; padding:15px; width:200px; text-align:center; }
+    .product img { width:100%; height:150px; object-fit:cover; border-radius:5px; }
+    .product h3 { margin:10px 0; }
+    .product button { background:#28a745; color:#fff; border:none; padding:10px; cursor:pointer; border-radius:3px; }
+    .product button:hover { background:#218838; }
+    #cart-page { display:none; margin:20px; }
+    #cart-page ul { list-style:none; padding:0; }
+    #cart-page li { padding:5px 0; border-bottom:1px solid #ddd; }
+    button.buy { background:#007bff; color:#fff; border:none; padding:10px; cursor:pointer; border-radius:3px; margin-top:10px; }
+    button.buy:hover { background:#0056b3; }
+    .nav-link { display:block; margin:20px; text-align:center; font-weight:bold; cursor:pointer; color:#007bff; }
+  </style>
+</head>
+<body>
+  <header><h1>My E-Commerce Store</h1></header>
+
+  <!-- Products Page -->
+  <div id="products-page">
+    <div class="container" id="product-list"></div>
+    <div class="nav-link" onclick="goToCart()">Go to Cart</div>
+  </div>
+
+  <!-- Cart Page -->
+  <div id="cart-page">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p><strong>Total:</strong> $<span id="cart-total">0.00</span></p>
+    <button class="buy" onclick="buyItems()">Buy Now</button>
+    <div class="nav-link" onclick="goToProducts()">Back to Products</div>
+  </div>
+
+  <script>
+    const products = [
+      {id:1, name:"Red Sneakers", price:49.99, img:"https://images.unsplash.com/photo-1528701800484-1c7b1a1f1b8b"},
+      {id:2, name:"Blue T-Shirt", price:19.99, img:"https://images.unsplash.com/photo-1520975918318-3c6e3f1c3f3b"},
+      {id:3, name:"Leather Wallet", price:25.50, img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30"},
+      {id:4, name:"Smart Watch", price:99.00, img:"https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b"},
+      {id:5, name:"Headphones", price:75.00, img:"https://images.unsplash.com/photo-1511367461989-f85a21fda167"},
+      {id:6, name:"Sunglasses", price:35.00, img:"https://images.unsplash.com/photo-1518544883319-2d1f8f1f1f1f"},
+      {id:7, name:"Backpack", price:60.00, img:"https://images.unsplash.com/photo-1504280390368-56d56a3f1f1f"},
+      {id:8, name:"Camera", price:150.00, img:"https://images.unsplash.com/photo-1519183071298-a2962f1f1f1f"},
+      {id:9, name:"Coffee Mug", price:12.00, img:"https://images.unsplash.com/photo-1517685352821-92cf88aee5a5"},
+      {id:10, name:"Gaming Mouse", price:40.00, img:"https://images.unsplash.com/photo-1587202372775-1f1f1f1f1f1f"},
+      {id:11, name:"Notebook", price:8.50, img:"https://images.unsplash.com/photo-1507842217343-583bb7270b66"},
+      {id:12, name:"Desk Lamp", price:22.00, img:"https://images.unsplash.com/photo-1505691938895-1758d7feb511"}
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      const list = document.getElementById('product-list');
+      products.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+          <img src="${p.img}?w=400&h=300&fit=crop" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>$${p.price.toFixed(2)}</p>
+          <button onclick="addToCart(${p.id})">Add to Cart</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      alert(product.name + " added to cart!");
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items');
+      list.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+        list.appendChild(li);
+        total += item.price;
+      });
+      document.getElementById('cart-total').textContent = total.toFixed(2);
+    }
+
+    function goToCart() {
+      document.getElementById('products-page').style.display = 'none';
+      document.getElementById('cart-page').style.display = 'block';
+      renderCart();
+    }
+
+    function goToProducts() {
+      document.getElementById('cart-page').style.display = 'none';
+      document.getElementById('products-page').style.display = 'block';
+    }
+
+    function buyItems() {
+      if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      alert("Thank you for your purchase!");
+      cart = [];
+      renderCart();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
